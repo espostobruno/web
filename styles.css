@@ -386,7 +386,7 @@ a{ color:inherit; }
    —título, video, video, título, video, video— y aterrice en columnas. */
 .board{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
+  grid-template-columns:repeat(4,1fr);
   grid-template-rows:auto auto auto;
   grid-auto-flow:column;
   gap:.875rem clamp(.75rem,1.6vw,1.4rem);
@@ -416,6 +416,22 @@ a{ color:inherit; }
   filter:saturate(.82);
 }
 .reel:hover video{ transform:scale(1.035); filter:saturate(1); }
+
+/* El nombre de la marca, encima del video y abajo a la izquierda. Caja
+   recta y lisa: la página no tiene una sola esquina redondeada, y un
+   blur de fondo acá no se ve —detrás hay video en movimiento— pero le
+   cuesta una capa de composición a cada uno de los ocho. */
+.reel__brand{
+  position:absolute;
+  left:.625rem; bottom:.625rem;
+  padding:.375rem .625rem;
+  background:rgba(21,21,26,.72);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:.625rem; font-weight:500; line-height:1;
+  letter-spacing:.14em; text-transform:uppercase;
+  pointer-events:none;
+}
 
 /* Hueco a la espera del video. El punteado avisa que ahí va algo, sin
    fingir que el material ya está. */
@@ -628,16 +644,6 @@ a{ color:inherit; }
 /* ============================================================
    Responsive
    ============================================================ */
-
-@media (max-width:1080px){
-  /* Cinco columnas ya no entran sin achicar los reels a una estampilla:
-     la tira pasa a deslizarse a lo ancho con el dedo. */
-  .board{
-    grid-template-columns:repeat(5,minmax(9.375rem,1fr));
-    overflow-x:auto;
-    padding-bottom:.5rem;
-  }
-}
 
 @media (max-width:880px){
   .nav__links{ display:none; }

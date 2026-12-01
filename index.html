@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bruno Esposto — Creador UGC para agencias</title>
-  <meta name="description" content="Creador UGC para agencias. Videos auténticos para las marcas de tu agencia, en la fecha que pactamos y listos para subir. +50 marcas y 19 agencias.">
+  <meta name="description" content="Creador UGC para agencias. Videos auténticos para las marcas de tu agencia, en la fecha que pactamos y listos para subir. +50 marcas y 20 agencias.">
   <link rel="canonical" href="https://www.espostobruno.com/">
 
   <!-- Lo que ve una agencia cuando le llega el link por WhatsApp, Instagram o mail. -->
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://www.espostobruno.com/">
   <meta property="og:title" content="Bruno Esposto — Creador UGC para agencias">
-  <meta property="og:description" content="Videos auténticos para las marcas de tu agencia, en la fecha que pactamos y listos para subir. +50 marcas · 19 agencias.">
+  <meta property="og:description" content="Videos auténticos para las marcas de tu agencia, en la fecha que pactamos y listos para subir. +50 marcas · 20 agencias.">
   <meta property="og:image" content="https://www.espostobruno.com/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -68,7 +68,7 @@
             Videos auténticos para las marcas de tu agencia, en la fecha que pactamos y listos para subir.
           </p>
           <p class="hero__proof reveal">
-            <strong>+50 marcas · 19 agencias</strong> Ualá, IOL, OSDE, Swiss Medical, Coto y más
+            <strong>+50 marcas · 20 agencias</strong> Ualá, IOL, OSDE, Swiss Medical, Coto y más
           </p>
           <div class="hero__cta reveal">
             <a class="btn" href="#contacto">Trabajemos juntos</a>
@@ -102,14 +102,13 @@
           </h2>
           <div class="prose reveal">
             <p>
-              Grabo y edito videos UGC para marcas y agencias. Trabajé con más de 50 marcas y con 19 agencias, y varias me vuelven a llamar campaña tras campaña.
+              Grabo y edito videos UGC para marcas y agencias. Trabajé con más de 50 marcas y con 20 agencias, y varias me vuelven a llamar campaña tras campaña.
             </p>
             <p>Abierto a nuevas colaboraciones.</p>
           </div>
           <ul class="rubros reveal">
             <li>Fintech e inversiones</li>
             <li>Salud</li>
-            <li>Cuidado personal</li>
             <li>Consumo masivo</li>
             <li>Moda y lifestyle</li>
           </ul>
@@ -118,11 +117,14 @@
     </section>
 
     <!-- ============ SELECTED WORKS ============
-         Dos videos por rubro. Cada rubro es una columna en compu y una
-         fila de dos en celular. Para cargar un video, reemplazá el
-         <span class="reel__ph"> por:
-         <video src="assets/video/RUBRO/ARCHIVO.mp4" poster="assets/poster/RUBRO/ARCHIVO.jpg" preload="none" muted loop playsinline></video>
-         y sacale la clase reel--empty al <figure>. -->
+         Cuatro rubros, dos videos cada uno. Cada rubro es una columna en
+         compu y una fila de dos en celular: el orden del HTML es el de
+         lectura (título, video, video) y la grilla lo acomoda.
+         Los archivos van planos en assets/video/ y assets/poster/, con el
+         rubro en el nombre. preload="none" es a propósito: el video no se
+         baja hasta que se reproduce, así entrar a la página no cuesta
+         datos. Para sumar un rubro, copiá el título y sus dos <figure> y
+         subí la cuenta de columnas de .board en el CSS. -->
     <section class="section work" id="trabajo">
       <div class="wrap">
         <header class="work__head reveal">
@@ -138,25 +140,21 @@
         </header>
 
         <div class="board">
-          <h2 class="cat__title reveal">Fintech</h2>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Fintech<br>video 1</span></figure>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Fintech<br>video 2</span></figure>
+          <h2 class="cat__title reveal">Fintech e inversiones</h2>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/fintech-uala.mp4" poster="assets/poster/fintech-uala.jpg" preload="none" muted loop playsinline aria-label="Video UGC para Ualá"></video><figcaption class="reel__brand">Ualá</figcaption></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/fintech-iol.mp4" poster="assets/poster/fintech-iol.jpg" preload="none" muted loop playsinline aria-label="Video UGC para IOL"></video><figcaption class="reel__brand">IOL</figcaption></figure>
 
           <h2 class="cat__title reveal">Salud</h2>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Salud<br>video 1</span></figure>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Salud<br>video 2</span></figure>
-
-          <h2 class="cat__title reveal">Cuidado personal</h2>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Cuidado personal<br>video 1</span></figure>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Cuidado personal<br>video 2</span></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/salud-osde.mp4" poster="assets/poster/salud-osde.jpg" preload="none" muted loop playsinline aria-label="Video UGC para OSDE"></video><figcaption class="reel__brand">OSDE</figcaption></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/salud-enterogermina.mp4" poster="assets/poster/salud-enterogermina.jpg" preload="none" muted loop playsinline aria-label="Video UGC para Enterogermina"></video><figcaption class="reel__brand">Enterogermina</figcaption></figure>
 
           <h2 class="cat__title reveal">Consumo masivo</h2>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Consumo masivo<br>video 1</span></figure>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Consumo masivo<br>video 2</span></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/consumo-coto.mp4" poster="assets/poster/consumo-coto.jpg" preload="none" muted loop playsinline aria-label="Video UGC para Coto"></video><figcaption class="reel__brand">Coto</figcaption></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/consumo-dean-dennys.mp4" poster="assets/poster/consumo-dean-dennys.jpg" preload="none" muted loop playsinline aria-label="Video UGC para Dean &amp; Dennys"></video><figcaption class="reel__brand">Dean &amp; Dennys</figcaption></figure>
 
           <h2 class="cat__title reveal">Moda y lifestyle</h2>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Moda y lifestyle<br>video 1</span></figure>
-          <figure class="reel reel--empty reveal"><span class="reel__ph">Moda y lifestyle<br>video 2</span></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/moda-mmartinez.mp4" poster="assets/poster/moda-mmartinez.jpg" preload="none" muted loop playsinline aria-label="Video UGC para MMartinez"></video><figcaption class="reel__brand">MMartinez</figcaption></figure>
+          <figure class="reel reveal" tabindex="0"><video src="assets/video/moda-dignos.mp4" poster="assets/poster/moda-dignos.jpg" preload="none" muted loop playsinline aria-label="Video UGC para Dignos"></video><figcaption class="reel__brand">Dignos</figcaption></figure>
         </div>
       </div>
     </section>
