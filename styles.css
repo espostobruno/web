@@ -310,7 +310,11 @@ button { font: inherit; color: inherit; }
 /* ---------- Footer ---------- */
 .foot { background: var(--ink); color: #77726a; overflow: hidden; border-top: 1px solid var(--ink-2); }
 .foot__in { display: flex; justify-content: space-between; gap: 16px; padding-top: 26px; padding-bottom: 10px; font-size: 13px; }
-.foot__giant { text-align: center; font: 800 clamp(48px, 12.4vw, 190px)/.85 var(--display); letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #3a3a42; margin-bottom: -.12em; user-select: none;
+/* line-height 1.08 y sin margen negativo: con "ESPOSTO" en caja alta
+   no habia descendentes y el recorte de abajo no se notaba, pero
+   "Bruno Esposto" tiene la p, que caia justo en los pixeles que
+   .foot{overflow:hidden} se comia. */
+.foot__giant { text-align: center; font: 800 clamp(44px, 12.4vw, 190px)/1.08 var(--display); letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #3a3a42; margin-bottom: 0; user-select: none;
   background: linear-gradient(90deg, #2b2b32, #2b2b32) 0 0 / var(--fill, 0%) 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
 
 /* ---------- WhatsApp flotante (discreto) ---------- */

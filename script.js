@@ -6,19 +6,32 @@ const canHover = matchMedia('(hover: hover)').matches;
 
 /* ---------- Marcas del carrusel ----------
    [archivo en assets/img/logos/, nombre, ancho, alto del PNG]
-   Para sumar IOL: subí assets/img/logos/iol.png y destrabá la línea. */
+   Para sumar una marca: dejá el PNG con fondo transparente y 160px de
+   alto en assets/img/logos/ y agregá la línea con sus medidas reales.
+   El ancho y el alto van como atributos en el <img>, asi la caja tiene
+   tamaño antes de que baje la imagen.
+   Los logos que vienen en claro (Dean & Dennys venia en blanco, Gadnic
+   en verde claro, Bensimon en rosa) estan pasados a tinta: el CSS los
+   pone en gris igual, y en su color original quedaban ilegibles sobre
+   el crema. */
 const MARCAS = [
-  ['uala', 'Ualá', 304, 160],
-  // ['iol', 'IOL', 300, 160],
-  ['osde', 'OSDE', 213, 160],
-  ['swiss-medical', 'Swiss Medical', 529, 160],
-  ['coto', 'Coto', 532, 160],
-  ['chery', 'Chery', 284, 160],
-  ['axe', 'Axe', 285, 160],
-  ['buscapina', 'Buscapina', 301, 160],
-  ['mostaza', 'Mostaza', 160, 160],
-  ['cat', 'CAT', 267, 160],
-  ['bplay', 'Bplay', 533, 160],
+  ['uala',           'Ualá',             304, 160],
+  ['iol',            'IOL',              667, 160],
+  ['ypf',            'YPF',              593, 160],
+  ['osde',           'OSDE',             213, 160],
+  ['swiss-medical',  'Swiss Medical',    529, 160],
+  ['enterogermina',  'Enterogermina',    913, 160],
+  ['head-shoulders', 'Head & Shoulders', 1313, 160],
+  ['coto',           'Coto',             532, 160],
+  ['chery',          'Chery',            284, 160],
+  ['axe',            'Axe',              285, 160],
+  ['buscapina',      'Buscapina',        301, 160],
+  ['mostaza',        'Mostaza',          160, 160],
+  ['gadnic',         'Gadnic',           696, 160],
+  ['dean-dennys',    'Dean & Dennys',    292, 160],
+  ['bensimon',       'Bensimon',        1108, 160],
+  ['cat',            'CAT',              267, 160],
+  ['bplay',          'Bplay',            533, 160],
 ];
 /* Sin loading="lazy" a proposito. El navegador sólo baja una imagen
    diferida cuando su caja entra en pantalla, y la tira se duplica para
