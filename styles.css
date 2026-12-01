@@ -167,7 +167,7 @@ button { font: inherit; color: inherit; }
 .marquee__track { display: flex; width: max-content; animation: slide 50s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__row { display: flex; align-items: center; gap: clamp(48px, 6vw, 84px); padding-right: clamp(48px, 6vw, 84px); }
-.marquee__row img { height: var(--logo-h, 34px); width: auto; filter: grayscale(1) contrast(1.1); opacity: .62; mix-blend-mode: multiply; transition: opacity .3s; }
+.marquee__row img { height: var(--logo-h, 34px); width: auto; filter: grayscale(1) contrast(1.1) brightness(var(--logo-b, 1)); opacity: .62; mix-blend-mode: multiply; transition: opacity .3s; }
 .marquee__row img:hover { opacity: 1; }
 @keyframes slide { to { transform: translateX(-50%); } }
 

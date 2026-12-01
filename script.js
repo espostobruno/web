@@ -5,33 +5,43 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover)').matches;
 
 /* ---------- Marcas del carrusel ----------
-   [archivo en assets/img/logos/, nombre, ancho, alto del PNG]
-   Para sumar una marca: dejá el PNG con fondo transparente y 160px de
-   alto en assets/img/logos/ y agregá la línea con sus medidas reales.
-   El ancho y el alto van como atributos en el <img>, asi la caja tiene
-   tamaño antes de que baje la imagen.
-   Los logos que vienen en claro (Dean & Dennys venia en blanco, Gadnic
-   en verde claro, Bensimon en rosa) estan pasados a tinta: el CSS los
-   pone en gris igual, y en su color original quedaban ilegibles sobre
-   el crema. */
+   [archivo, nombre, ancho, alto, alto en pantalla, brillo]
+
+   Los PNG estan recortados al logo: cero aire transparente alrededor.
+   Importa, porque el CSS le da la altura a la CAJA del archivo: si el
+   archivo tiene 70% de aire --como venia el de OSDE, 213x160 de caja
+   para un logo de 161x64-- el logo se dibuja a menos de la mitad de alto
+   que el de al lado y la tira queda despareja.
+
+   ALTO EN PANTALLA: medido, no a ojo. Conte la tinta real de cada
+   archivo (pixeles opacos pesados por su alpha) y escale cada logo para
+   que todos tengan la misma cantidad. No alcanza con darles el mismo
+   alto: un emblema compacto y un wordmark largo al mismo alto no pesan
+   igual a la vista.
+
+   BRILLO: los logos venian de 0 (Axe, negro puro) a 187 (bplay, casi
+   blanco). El CSS los pasa a gris igual, pero un gris claro sobre crema
+   no se ve. Este factor los lleva a todos al mismo tono. Va como filtro
+   en el <img> y no tocando el PNG, asi el archivo conserva el color real
+   de la marca por si hace falta en otro lado. */
 const MARCAS = [
-  ['uala',           'Ualá',             304, 160],
-  ['iol',            'IOL',              667, 160],
-  ['ypf',            'YPF',              593, 160],
-  ['osde',           'OSDE',             213, 160],
-  ['swiss-medical',  'Swiss Medical',    529, 160],
-  ['enterogermina',  'Enterogermina',    913, 160],
-  ['head-shoulders', 'Head & Shoulders', 1313, 160],
-  ['coto',           'Coto',             532, 160],
-  ['chery',          'Chery',            284, 160],
-  ['axe',            'Axe',              285, 160],
-  ['buscapina',      'Buscapina',        301, 160],
-  ['mostaza',        'Mostaza',          160, 160],
-  ['gadnic',         'Gadnic',           696, 160],
-  ['dean-dennys',    'Dean & Dennys',    292, 160],
-  ['bensimon',       'Bensimon',        1108, 160],
-  ['cat',            'CAT',              267, 160],
-  ['bplay',          'Bplay',            533, 160],
+  ['uala',           'Ualá',             286,  66, 27, 1   ],
+  ['iol',            'IOL',              664, 158, 38, 0.55],
+  ['ypf',            'YPF',              482, 121, 29, 0.73],
+  ['osde',           'OSDE',             161,  64, 31, 1   ],
+  ['swiss-medical',  'Swiss Medical',    502, 126, 35, 0.81],
+  ['enterogermina',  'Enterogermina',    911, 160, 26, 0.32],
+  ['head-shoulders', 'Head & Shoulders',1313, 160, 30, 0.87],
+  ['coto',           'Coto',             508, 136, 31, 0.77],
+  ['chery',          'Chery',            282, 153, 42, 0.44],
+  ['axe',            'Axe',              269,  60, 25, 1   ],
+  ['buscapina',      'Buscapina',        301, 106, 32, 0.33],
+  ['mostaza',        'Mostaza',          133, 121, 49, 0.75],
+  ['gadnic',         'Gadnic',           678, 102, 26, 1   ],
+  ['dean-dennys',    'Dean & Dennys',    292, 160, 49, 1   ],
+  ['bensimon',       'Bensimon',        1108, 160, 35, 1   ],
+  ['cat',            'CAT',              267, 144, 38, 1   ],
+  ['bplay',          'Bplay',            533, 160, 38, 0.29],
 ];
 /* Sin loading="lazy" a proposito. El navegador sólo baja una imagen
    diferida cuando su caja entra en pantalla, y la tira se duplica para
@@ -39,10 +49,9 @@ const MARCAS = [
    huecos en blanco donde faltaba un logo. Son diez PNG chicos.
 */
 (function marquee() {
-  const html = MARCAS.map(([slug, name, w, h]) => {
-    const r = w / h, lh = r < 1.3 ? 52 : r < 2.2 ? 40 : 32;
-    return `<li><img src="assets/img/logos/${slug}.png" alt="${name}" width="${w}" height="${h}" decoding="async" style="--logo-h:${lh}px"></li>`;
-  }).join('');
+  const html = MARCAS.map(([slug, name, w, h, px, br]) =>
+    `<li><img src="assets/img/logos/${slug}.png" alt="${name}" width="${w}" height="${h}" decoding="async" style="--logo-h:${px}px;--logo-b:${br}"></li>`
+  ).join('');
   document.querySelectorAll('.marquee__row').forEach((row, i) => {
     row.innerHTML = html;
     if (i) row.querySelectorAll('img').forEach(img => (img.alt = ''));
