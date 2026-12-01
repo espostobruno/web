@@ -84,6 +84,8 @@ body{
 .hero__proof strong,
 .h2,
 .cta__h,
+.step__name,
+.guarantee span,
 .nav__mark,
 .foot__sig{ font-optical-sizing:none; }
 
@@ -320,23 +322,24 @@ a{ color:inherit; }
 }
 .about__text .h2{ margin-bottom:1.75rem; max-width:24ch; }
 
-/* La separación vive en el hueco, no pegada a la palabra. Con el '·' como
-   ::before de cada rubro, al partirse la lista en dos renglones el punto
-   se iba al principio del segundo y quedaba colgando: eso era lo
-   desprolijo. Arriba de 880px los cinco entran en una línea y el punto
-   vuelve, que es donde aporta ritmo. */
+/* Cada rubro encerrado en su recuadro, no separados por un '·'.
+   Con los nombres cortos de antes el punto funcionaba: entraban los cinco
+   en una línea. Los nuevos son largos y de dos palabras —"Fintech e
+   inversiones", "Moda y lifestyle"—, así que en cualquier ancho la lista
+   se parte, y ahí el punto quedaba colgando al principio del renglón de
+   abajo y la última palabra quedaba huérfana. Un recuadro es un objeto
+   entero: se puede partir donde sea y nunca se lee como un sobrante. */
 .rubros{
   display:flex; flex-wrap:wrap; align-items:center;
-  column-gap:1.5rem; row-gap:.7rem;
+  gap:.5rem;
   margin-top:2.5rem; padding-top:1.5rem;
   border-top:1px solid var(--rule);
   font-size:.6875rem; letter-spacing:.18em; text-transform:uppercase;
   color:var(--ink-soft);
 }
-
-@media (min-width:881px){
-  .rubros{ column-gap:0; }
-  .rubros li + li::before{ content:'·'; margin:0 .8rem; color:var(--rule); }
+.rubros li{
+  padding:.55rem .8rem;
+  border:1px solid var(--rule);
 }
 
 /* ---------- selected works ---------- */
@@ -374,19 +377,32 @@ a{ color:inherit; }
 .sound[data-state="on"]  .sound__wave{ display:block; }
 .sound[data-state="off"] .sound__slash{ display:block; }
 
-.cat{ margin-bottom:clamp(3rem,7vh,5rem); }
-.cat:last-child{ margin-bottom:0; }
+/* Sin un solo video cargado el botón no tiene nada que activar. */
+.sound[hidden]{ display:none; }
 
+/* ---------- tablero de rubros ----------
+   Cinco rubros en columnas, dos videos abajo de cada uno. El
+   grid-auto-flow:column deja que el HTML vaya en orden de lectura
+   —título, video, video, título, video, video— y aterrice en columnas. */
+.board{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  grid-template-rows:auto auto auto;
+  grid-auto-flow:column;
+  gap:.875rem clamp(.75rem,1.6vw,1.4rem);
+}
+
+/* Dentro del tablero el título es el encabezado de su columna: va pegado
+   abajo para que los cinco queden alineados aunque uno ocupe dos líneas. */
 .cat__title{
-  margin:0 0 1.35rem;
+  margin:0;
+  align-self:end;
+  padding-bottom:.65rem;
+  border-bottom:1px solid var(--rule);
   font-family:var(--sans);
   font-size:.75rem; font-weight:500;
   letter-spacing:.16em; text-transform:uppercase;
 }
-
-.reels{ display:grid; gap:clamp(.5rem,1.1vw,.9rem); }
-.reels--5{ grid-template-columns:repeat(5,1fr); }
-.reels--4{ grid-template-columns:repeat(4,1fr); }
 
 .reel{
   position:relative;
@@ -400,6 +416,76 @@ a{ color:inherit; }
   filter:saturate(.82);
 }
 .reel:hover video{ transform:scale(1.035); filter:saturate(1); }
+
+/* Hueco a la espera del video. El punteado avisa que ahí va algo, sin
+   fingir que el material ya está. */
+.reel--empty{
+  background:var(--paper-deep);
+  border:1px dashed var(--rule);
+  display:grid; place-items:center;
+}
+.reel__ph{
+  padding:0 .65rem;
+  text-align:center; color:var(--ink-soft);
+  font-size:.6875rem; font-weight:500; line-height:1.6;
+  letter-spacing:.14em; text-transform:uppercase;
+}
+
+/* ---------- how i work ----------
+   Tres pasos en fila. El número lo pone el contador de CSS: escrito en el
+   HTML es lo que se desincroniza cuando se agrega o se saca un paso. */
+.how{ border-top:1px solid var(--rule); }
+
+.steps{
+  margin-top:clamp(2.5rem,6vh,3.5rem);
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--ink);
+  counter-reset:step;
+}
+.step{
+  padding:1.875rem clamp(1rem,2.4vw,2.25rem) 0 0;
+  counter-increment:step;
+}
+.step + .step{
+  padding-left:clamp(1rem,2.4vw,2.25rem);
+  border-left:1px solid var(--rule);
+}
+.step__name{
+  margin:0 0 1.125rem;
+  font-family:var(--display);
+  font-weight:400;
+  font-variation-settings:'opsz' 18;
+  font-size:clamp(1.75rem,2.8vw,2.5rem);
+  line-height:1;
+}
+.step__name::before{
+  content:'0' counter(step);
+  display:block; margin-bottom:.875rem;
+  font-family:var(--sans);
+  font-size:.6875rem; font-weight:500; line-height:1;
+  letter-spacing:.2em; color:var(--ink-soft);
+}
+.step p{ margin:0; color:var(--ink-soft); max-width:36ch; }
+
+.guarantee{
+  margin:clamp(2.5rem,6vh,3.5rem) 0 0;
+  padding:1.625rem 1.875rem;
+  background:var(--paper-deep);
+  border-left:2px solid var(--ink);
+  display:flex; gap:1.5rem; align-items:baseline;
+}
+.guarantee strong{
+  flex:none;
+  font-size:.75rem; font-weight:500; line-height:1;
+  letter-spacing:.2em; text-transform:uppercase;
+}
+.guarantee span{
+  font-family:var(--display);
+  font-weight:400;
+  font-variation-settings:'opsz' 16;
+  font-size:clamp(1.0625rem,1.5vw,1.25rem);
+  line-height:1.45;
+}
 
 /* ---------- work with me ---------- */
 
@@ -544,8 +630,13 @@ a{ color:inherit; }
    ============================================================ */
 
 @media (max-width:1080px){
-  .reels--5{ grid-template-columns:repeat(3,1fr); }
-  .reels--4{ grid-template-columns:repeat(2,1fr); }
+  /* Cinco columnas ya no entran sin achicar los reels a una estampilla:
+     la tira pasa a deslizarse a lo ancho con el dedo. */
+  .board{
+    grid-template-columns:repeat(5,minmax(9.375rem,1fr));
+    overflow-x:auto;
+    padding-bottom:.5rem;
+  }
 }
 
 @media (max-width:880px){
@@ -570,7 +661,12 @@ a{ color:inherit; }
   .hero__text,
   .about__text,
   .cta__lead,
+  .how,
   .cat__title{ text-align:center; }
+
+  /* El encabezado de la sección va centrado como el resto, pero los tres
+     pasos no: son bloques de texto, y apilados y centrados se leen peor. */
+  .steps{ text-align:left; }
 
   /* width:100% no es redundante: un item de grilla con márgenes auto deja
      de estirarse y pasa a medir su contenido, y una foto diferida que
@@ -604,6 +700,28 @@ a{ color:inherit; }
      centrado parte la fila al medio, así que el texto sigue a la izquierda. */
   .ways{ text-align:left; }
 
+  /* El tablero se apila: el título ocupa el ancho y sus dos videos van
+     uno al lado del otro abajo. */
+  .board{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:none;
+    grid-auto-flow:row;
+    overflow:visible;
+    gap:.75rem;
+  }
+  .cat__title{ grid-column:1 / -1; margin-top:1.375rem; }
+  .cat__title:first-child{ margin-top:0; }
+
+  .steps{ grid-template-columns:1fr; }
+  .step,
+  .step + .step{
+    padding:1.625rem 0;
+    border-left:0;
+    border-bottom:1px solid var(--rule);
+  }
+  .step p{ max-width:none; }
+  .guarantee{ flex-direction:column; gap:.75rem; padding:1.5rem 1.375rem; }
+
   /* Sin hover no hay nada que activar. */
   .sound{ display:none; }
 
@@ -617,8 +735,6 @@ a{ color:inherit; }
 }
 
 @media (max-width:560px){
-  .reels--5,
-  .reels--4{ grid-template-columns:repeat(2,1fr); }
   .nav__in{ gap:1rem; }
 
   /* En celular el hero medía 1137px sobre una pantalla de 812: el nombre
@@ -631,10 +747,6 @@ a{ color:inherit; }
   .hero__lede{ margin-bottom:1.75rem; }
   .hero__proof{ margin-bottom:1.5rem; }
 
-  /* El hueco define dónde corta la lista. Con 3rem los cinco rubros caen
-     3 y 2 en todo el rango de celular —375, 390, 430— en vez de 4 y 1 con
-     "Belleza" sola abajo. Pasados los 540px entran los cinco en una línea. */
-  .rubros{ column-gap:3rem; }
 }
 
 /* ---------- accesibilidad ---------- */

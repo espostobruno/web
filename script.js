@@ -14,15 +14,17 @@
      baje: un <img> sin cargar y con width:auto mide cero de ancho. */
   var MARCAS = [
     ['uala',          'Ualá',          304, 160],
+    /* IOL va acá, segunda, apenas tengamos el logo en PNG transparente. */
+    // ['iol',        'IOL',           300, 160],
+    ['osde',          'OSDE',          213, 160],
     ['swiss-medical', 'Swiss Medical', 529, 160],
-    ['osde',          'Osde',          213, 160],
     ['coto',          'Coto',          532, 160],
-    ['bplay',         'Bplay',         533, 160],
-    ['axe',           'Axe',           285, 160],
-    ['mostaza',       'Mostaza',       160, 160],
-    ['buscapina',     'Buscapina',     301, 160],
     ['chery',         'Chery',         284, 160],
-    ['cat',           'CAT',           267, 160]
+    ['axe',           'Axe',           285, 160],
+    ['buscapina',     'Buscapina',     301, 160],
+    ['mostaza',       'Mostaza',       160, 160],
+    ['cat',           'CAT',           267, 160],
+    ['bplay',         'Bplay',         533, 160]
   ];
 
   document.querySelectorAll('.marquee__row').forEach(function (row) {
@@ -224,6 +226,11 @@
   }
   document.addEventListener('pointerdown', activate, { capture: true });
   document.addEventListener('keydown', activate, { capture: true });
+
+  /* Mientras el tablero esté vacío el botón no tiene nada que activar:
+     se esconde solo, así no hay que acordarse de sacarlo del HTML.
+     Vuelve apenas haya un <video> cargado. */
+  if (soundBtn && !reels.length) soundBtn.hidden = true;
 
   if (soundBtn) {
     soundBtn.addEventListener('click', function () {
