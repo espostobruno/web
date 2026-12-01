@@ -148,6 +148,9 @@ onView(document.querySelectorAll('[data-count]'), el => {
   const tabs = [...wrap.querySelectorAll('.tab')], reels = [...document.querySelectorAll('.reel')];
   const place = t => { pill.style.width = t.offsetWidth + 'px'; pill.style.transform = `translateX(${t.offsetLeft}px)`; };
   const on = () => tabs.find(t => t.classList.contains('is-on'));
+  /* Los reels con data-extra arrancan escondidos: en "Todos" van solo los
+     destacados, y los extra aparecen al filtrar por su rubro. */
+  reels.forEach(r => r.hasAttribute('data-extra') && r.classList.add('is-hidden'));
   requestAnimationFrame(() => place(on()));
   addEventListener('resize', () => place(on()));
   document.fonts && document.fonts.ready.then(() => place(on()));
@@ -160,7 +163,7 @@ onView(document.querySelectorAll('[data-count]'), el => {
     const f = t.dataset.filter;
     reels.forEach(r => { r.classList.add('is-out'); const v = r.querySelector('video'); v.pause(); r.classList.remove('is-playing'); });
     setTimeout(() => {
-      reels.forEach(r => r.classList.toggle('is-hidden', !(f === 'all' || r.dataset.cat === f)));
+      reels.forEach(r => r.classList.toggle('is-hidden', f === 'all' ? r.hasAttribute('data-extra') : r.dataset.cat !== f));
       requestAnimationFrame(() => requestAnimationFrame(() => reels.forEach(r => r.classList.remove('is-out'))));
     }, reduce ? 0 : 280);
   }));
